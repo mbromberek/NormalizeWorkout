@@ -40,3 +40,7 @@ python ProcessWrktFile.py -i /Users/mike/Library/Mobile\ Documents/iCloud\~com\~
 
 ```
 
+## Test processing fit file
+```
+python parse/fitParse.py fitfile.fit
+```

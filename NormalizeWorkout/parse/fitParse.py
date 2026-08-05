@@ -193,7 +193,11 @@ def normalize_laps_points(lapsDf, pointsDf):
     i = 1
     conditions = [point_events_df['dist_mi'].lt(i)]
     choices = [i]
-    while i <= math.ceil(point_events_df['dist_mi'].max()):
+    max_distance = 0
+    if not point_events_df['dist_mi'].isna().all():
+        max_distance = math.ceil(point_events_df['dist_mi'].max())
+        
+    while i <= max_distance:
         conditions.append(point_events_df['dist_mi'].ge(i) & point_events_df['dist_mi'].lt(i+1))
         choices.append(i+1)
         i=i+1
@@ -203,7 +207,7 @@ def normalize_laps_points(lapsDf, pointsDf):
     i = 1
     conditions = [point_events_df['dist_km'].lt(i)]
     choices = [i]
-    while i <= math.ceil(point_events_df['dist_km'].max()):
+    while max_distance != 0 and i <= math.ceil(point_events_df['dist_km'].max()):
         conditions.append(point_events_df['dist_km'].ge(i) & point_events_df['dist_km'].lt(i+1))
         choices.append(i+1)
         i=i+1
@@ -230,3 +234,7 @@ if __name__ == '__main__':
     print(laps_df)
     print('\nPOINTS:')
     print(points_df)
+    
+    point_events_df = normalize_laps_points(laps_df, points_df)
+    print(point_events_df)
+    

@@ -67,8 +67,6 @@ def get_fit_point_data(frame: fitdecode.records.FitDataMessage) -> Optional[Dict
 
     return data
 
-
-
 def get_dataframes(fname: str) -> Tuple[pd.DataFrame, pd.DataFrame]:
     """Takes the path to a FIT file (as a string) and returns two Pandas
     DataFrames: one containing data about the laps, and one containing
@@ -78,7 +76,8 @@ def get_dataframes(fname: str) -> Tuple[pd.DataFrame, pd.DataFrame]:
     points_data = []
     laps_data = []
     lap_no = 1
-    with fitdecode.FitReader(fname) as fit_file:
+    # with fitdecode.FitReader(fname) as fit_file:
+    with TolerantFitReader(fname) as fit_file:
         for frame in fit_file:
             if isinstance(frame, fitdecode.records.FitDataMessage):
                 if frame.name == 'record':
@@ -225,6 +224,21 @@ def normalize_laps_points(lapsDf, pointsDf):
 
     return point_events_df
 
+class TolerantFitReader(fitdecode.FitReader):
+    """Work around malformed field sizes that crash fitdecode 0.11.0."""
+    '''Code from Claude, might break when fitdecode is updated past 0.11.0'''
+    
+    def _read_definition_message(self, header_chunk, record_header):
+        message = super()._read_definition_message(header_chunk, record_header)
+        # Zero-size fields hold no data
+        message.field_defs = [f for f in message.field_defs if f.size > 0]
+        message.dev_field_defs = [f for f in message.dev_field_defs if f.size > 0]
+        # Developer fields whose size doesn't fit their type: read as raw bytes
+        for f in message.dev_field_defs:
+            if f.size % f.base_type.size != 0:
+                f.base_type = fitdecode.types.BASE_TYPE_BYTE
+        return message
+    
 if __name__ == '__main__':
 
     from sys import argv

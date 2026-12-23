@@ -11,8 +11,9 @@ ProcessWrktFile.py can be used for testing and saving a file.
 
 ### Setup Environment
 ```
-python3 -m venv $HOME/.virtualenvironments/TestEnv
-source $HOME/.virtualenvironments/TestEnv/bin/activate
+python3.15 -m venv $HOME/.virtualenvironments/NormalizeEnv
+source $HOME/.virtualenvironments/NormalizeEnv/bin/activate
+
 
 pip install wheel
 pip install .

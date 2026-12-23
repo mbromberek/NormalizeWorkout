@@ -12,13 +12,13 @@ Functions for converting time in seconds
 
 # First party classes
 import re
-import datetime, time, pytz
+import datetime, time
 import math
 
 # 3rd party classes
 import numpy as np
 import pandas as pd
-
+import pytz
 
 '''
 Constants
@@ -93,9 +93,9 @@ def time_str_to_sec(tm_str):
     Convert passed in time string from format ##h ##m ##s to seconds
     '''
 
-    hours_sec = int(re.search('(\d*)h', tm_str).group(1))*SECONDS_IN_HOUR if re.search('(\d*)h', tm_str) else 0
-    minutes_sec = int(re.search('(\d*)m', tm_str).group(1))*SECONDS_IN_MINUTE if re.search('(\d*)m', tm_str) else 0
-    seconds = int(re.search('(\d*)s', tm_str).group(1)) if re.search('(\d*)s', tm_str) else 0
+    hours_sec = int(re.search('(\\d*)h', tm_str).group(1))*SECONDS_IN_HOUR if re.search('(\\d*)h', tm_str) else 0
+    minutes_sec = int(re.search('(\\d*)m', tm_str).group(1))*SECONDS_IN_MINUTE if re.search('(\\d*)m', tm_str) else 0
+    seconds = int(re.search('(\\d*)s', tm_str).group(1)) if re.search('(\\d*)s', tm_str) else 0
 
     tm_sec = hours_sec + minutes_sec + seconds
 

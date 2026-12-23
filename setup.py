@@ -9,6 +9,6 @@ setuptools.setup(name='NormalizeWorkout',
       license='BSD 3-Clause License',
       # packages=setuptools.find_packages(),
       packages=['NormalizeWorkout','NormalizeWorkout.dao','NormalizeWorkout.parse','NormalizeWorkout.util'],
-      install_requires=['numpy','pandas','fitdecode']
+      install_requires=['numpy','pandas','fitdecode', 'pytz']
       # zip_safe=False
 )

@@ -108,8 +108,8 @@ def get_dataframes(fname: str) -> Tuple[pd.DataFrame, pd.DataFrame]:
     laps_df['dist_mi'] = (laps_df['total_distance'] / METERS_IN_KILOMETERS * MILES_IN_KILOMETERS).round(2)
     laps_df['ele_up'] = laps_df['total_ascent'] * METERS_TO_FEET
     laps_df['ele_down'] = laps_df['total_descent'] * METERS_TO_FEET
-    laps_df.rename(columns={'avg_heart_rate': 'avg_hr'}, inplace=True)
-    laps_df.set_index('number', inplace=True)
+    laps_df = laps_df.rename(columns={'avg_heart_rate': 'avg_hr'})
+    laps_df = laps_df.set_index('number')
     points_df = pd.DataFrame(points_data, columns=POINTS_COLUMN_NAMES)
 
     return laps_df, points_df
@@ -124,7 +124,7 @@ def get_pause_sections(df):
 
     # Create dataframe of sections just have pause
     pause_df = point_events_df.loc[point_events_df['delta_timestamp'] >ONE_SECOND]
-    pause_df.reset_index(inplace=True, drop=True)
+    pause_df = pause_df.reset_index(drop=True)
     pause_df['pause_section'] = pause_df.index.values+2
 
     pause_conditions = pause_df['timestamp'].tolist()
@@ -170,7 +170,7 @@ def normalize_laps_points(lapsDf, pointsDf):
     point_events_df['altitude_ft'] = point_events_df['altitude']*METERS_TO_FEET
 
     # Calculate distance in miles and kilometers from distance in meters
-    point_events_df.rename(columns={'distance':'dist_m'}, inplace=True)
+    point_events_df = point_events_df.rename(columns={'distance':'dist_m'})
     point_events_df['dist_mi'] = (point_events_df['dist_m'] / METERS_IN_KILOMETERS * MILES_IN_KILOMETERS)
     point_events_df['dist_km'] = (point_events_df['dist_m'] / METERS_IN_KILOMETERS)
 
@@ -220,7 +220,7 @@ def normalize_laps_points(lapsDf, pointsDf):
     # Get total seconds, not positive this is the right way
     point_events_df['dur_sec'] = point_events_df.index.values
 
-    point_events_df.rename(columns={'heart_rate':'hr'}, inplace=True)
+    point_events_df = point_events_df.rename(columns={'heart_rate':'hr'})
 
     return point_events_df
 

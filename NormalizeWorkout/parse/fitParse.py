@@ -162,11 +162,6 @@ def normalize_laps_points(lapsDf, pointsDf):
     point_events_df = pointsDf.copy()
     point_events_df['lap'] = np.select(point_lap_conditions, laps_choices)
 
-
-    # point_events_df = pointsDf.merge(lapsDf[['start_time','lap']], how="left", left_on='timestamp', right_on='start_time', suffixes=('','_lap')).drop(columns=['start_time'])
-    # point_events_df.at[0,'lap'] = 1
-    # point_events_df['lap'].fillna(method='ffill', inplace=True)
-
     point_events_df['altitude_ft'] = point_events_df['altitude']*METERS_TO_FEET
 
     # Calculate distance in miles and kilometers from distance in meters
@@ -183,9 +178,7 @@ def normalize_laps_points(lapsDf, pointsDf):
 
     point_events_df['delta_timestamp'] = point_events_df['timestamp']-point_events_df['timestamp'].shift(+1)
 
-    # point_events_df['delta_dist_mi'].fillna(0, inplace=True)
-    point_events_df.fillna({'delta_dist_mi': 0, 'delta_dist_km':0}, inplace=True)
-    # point_events_df['delta_dist_km'].fillna(0, inplace=True)
+    point_events_df = point_events_df.fillna({'delta_dist_mi': 0, 'delta_dist_km':0})
 
     # Get mile number
     # MAX_MILE_NBR = 500
